@@ -15,7 +15,7 @@ A página local fica em http://localhost:5178. A captura do TaskManager foi prod
 
 ## Publicação
 
-Use o projeto existente na Vercel Hobby quando houver autorização, com Node.js 24, `npm run build` e saída `dist`. `vercel.json` desativa deploy automático por Git. O site ainda não foi publicado. Após aprovar o deploy, execute o auxiliar do Starter com o projeto e domínio Vercel já confirmados. Ele valida o plano, o SHA e a lista de inclusão antes de publicar.
+O [portfólio publicado](https://portfolio-romulobass08.vercel.app) oferece links para as quatro demonstrações sem cadastro. O deploy usa Vercel Hobby, Node.js 24, `npm run build` e saída `dist`. `vercel.json` desativa o deploy automático por Git. O publicador do Starter valida o plano, o SHA aprovado pelo CI e a lista de inclusão.
 
 ## Conteúdo pendente
 

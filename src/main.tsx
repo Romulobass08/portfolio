@@ -13,7 +13,7 @@ function ProjectDescription({ project }: { project: Project }) {
     <ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
     <Tags aria-label={'Tecnologias de ' + project.name}>{project.stack.map(item => <li key={item}>{item}</li>)}</Tags>
     {(project.demo || project.repository) && <Links>
-      {project.demo && <Action href={project.demo}>Abrir {project.name} <span aria-hidden>↗</span></Action>}
+      {project.demo && <Action href={project.demo + '/login'}>Experimentar {project.name} <span aria-hidden>↗</span></Action>}
       {project.repository && <a href={project.repository}>Código de {project.name}</a>}
     </Links>}
   </Description>
@@ -39,6 +39,7 @@ function App() {
         </Hero>
         <Section id="projetos" aria-labelledby="titulo-projetos">
           <h2 id="titulo-projetos">Projetos selecionados</h2>
+          <p>Abra uma demonstração para explorar dados fictícios em modo somente leitura, sem cadastro.</p>
           <Feature>
             <ProjectDescription project={featured} />
             {featured.screenshot && <figure><img src={featured.screenshot} width={1366} height={768}
