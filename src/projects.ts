@@ -15,7 +15,9 @@ export const projects: Project[] = [
     summary: 'Organiza o trabalho de equipes com workspaces isolados e um quadro Kanban colaborativo.',
     stack: ['React', 'TypeScript', 'MySQL', 'Socket.IO'],
     details: ['Controle de acesso por workspace', 'Ordenação de cartões e conflitos de edição', 'Reconexão com atualização pelo servidor'],
-    status: 'Validado localmente',
+    status: 'Publicado',
+    repository: 'https://github.com/Romulobass08/taskmanager',
+    demo: 'https://taskmanager-romulobass08.vercel.app',
     screenshot: '/capturas/taskmanager.png',
   },
   {
@@ -41,6 +43,8 @@ export const projects: Project[] = [
     summary: 'Acompanha o estoque e registra entradas, saídas e ajustes com trilha de auditoria.',
     stack: ['React', 'Express', 'MySQL', 'TypeScript'],
     details: ['Bloqueio de produto em retiradas concorrentes', 'Movimentos idempotentes e relatórios CSV'],
-    status: 'Validado localmente',
+    status: 'Publicado',
+    repository: 'https://github.com/Romulobass08/stockcontrol',
+    demo: 'https://stockcontrol-romulobass08.vercel.app',
   },
 ]
