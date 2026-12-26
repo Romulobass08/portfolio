@@ -8,3 +8,6 @@ dist/
 *.key
 *.clixml
 test-results/
+.vercel
+.env*
+/referencias/

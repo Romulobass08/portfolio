@@ -9,7 +9,7 @@ npm run build
 npm run dev
 ```
 
-A página local fica em http://localhost:5178. O layout usa Flexbox e respeita a preferência por movimento reduzido. As capturas de TaskManager e StockControl vieram dos registros reais dos projetos. A ilustração do ambiente de programação foi gerada e é independente das imagens das aplicações.
+A página local fica em http://localhost:5178. O layout usa Flexbox e respeita a preferência por movimento reduzido. As capturas de TaskManager e StockControl vieram dos registros reais dos projetos. As imagens do FinTrack desktop e do HelpDesk Pro foram fornecidas pelo proprietário e mantêm as cores originais. A ilustração do ambiente de programação foi gerada e é independente das imagens das aplicações.
 
 ## Publicação
 
@@ -19,4 +19,4 @@ O HTML contém os metadados Open Graph e aponta para a imagem JPG de 1200 × 630
 
 ## Conteúdo pendente
 
-O card do FinTrack usa uma ilustração enquanto as capturas publicadas de desktop e mobile estão indisponíveis. A demonstração do HelpDesk Pro também aguarda captura publicada. O DevOps Monitor está validado localmente e tem link para o repositório. A inclusão de LinkedIn e currículo depende de um perfil confirmado e de um PDF atualizado.
+A captura mobile do FinTrack e a captura do DevOps Monitor aguardam acesso a um navegador. O DevOps Monitor está validado localmente e tem link para o repositório. A inclusão de LinkedIn e currículo depende de um perfil confirmado e de um PDF atualizado.

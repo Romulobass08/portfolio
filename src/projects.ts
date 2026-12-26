@@ -23,6 +23,7 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/fintrack',
     demo: 'https://fintrack-romulobass08.vercel.app',
+    screenshot: '/capturas/fintrack.png',
   },
   {
     name: 'HelpDesk Pro',
@@ -34,6 +35,7 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/helpdesk-pro',
     demo: 'https://helpdesk-pro-romulobass08.vercel.app',
+    screenshot: '/capturas/helpdesk.png',
   },
   {
     name: 'TaskManager',

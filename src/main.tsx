@@ -143,7 +143,7 @@ function App() {
           <Feature>
             <Devices>
               {featured.screenshot ? <>
-                <div className="laptop"><img src={featured.screenshot} loading="lazy" decoding="async" alt="Dashboard de receitas e despesas do FinTrack no desktop" /></div>
+                <div className="laptop"><img src={featured.screenshot} width={1857} height={911} loading="lazy" decoding="async" alt="Dashboard de receitas e despesas do FinTrack no desktop" /></div>
                 {featured.mobileScreenshot && <div className="phone"><img src={featured.mobileScreenshot} loading="lazy" decoding="async" alt="Dashboard web do FinTrack na versão mobile" /></div>}
               </> : <div className="feature-icon"><Icon name="chart" size={104} /><strong>FinTrack</strong></div>}
             </Devices>
