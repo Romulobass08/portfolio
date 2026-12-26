@@ -13,11 +13,20 @@ const navigation = [
   ['experiencia', 'Experiência'], ['formacao', 'Formação'], ['contato', 'Contato'],
 ]
 const stack = [
-  ['react', 'React', '#61dafb'], ['typescript', 'TypeScript', '#79b7fa'],
-  ['nodedotjs', 'Node.js', '#83cd72'], ['express', 'Express', '#edf1f8'],
-  ['mysql', 'MySQL', '#77b6dc'], ['docker', 'Docker', '#59b4fa'],
-  ['redis', 'Redis', '#ff6b6b'], ['git', 'Git', '#ff805e'],
-  ['githubactions', 'GitHub Actions', '#79b7fa'], ['vercel', 'Vercel', '#edf1f8'],
+  ['html5', 'HTML5', '#f16b4b'],
+  ['css3', 'CSS3', '#66a8ff'],
+  ['javascript', 'JavaScript', '#f7df1e'],
+  ['typescript', 'TypeScript', '#79b7fa'],
+  ['react', 'React', '#61dafb'],
+  ['styledcomponents', 'Styled Components', '#f6a5d6'],
+  ['nodedotjs', 'Node.js', '#83cd72'],
+  ['express', 'Express', '#edf1f8'],
+  ['mysql', 'MySQL', '#77b6dc'],
+  ['docker', 'Docker', '#59b4fa'],
+  ['redis', 'Redis', '#ff6b6b'],
+  ['git', 'Git', '#ff805e'],
+  ['githubactions', 'GitHub Actions', '#79b7fa'],
+  ['vercel', 'Vercel', '#edf1f8'],
 ]
 
 function BrandIcon({ name, color = 'currentColor' }: { name: string; color?: string }) {
