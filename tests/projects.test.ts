@@ -12,3 +12,11 @@ test('status público é sustentado por links e os arquivos de captura existem',
     if (project.screenshot) assert.ok(existsSync(new URL('../public' + project.screenshot, import.meta.url)))
   }
 })
+
+test('FinTrack abre a vitrine e o DevOps Monitor aparece apenas com código', () => {
+  assert.deepEqual(projects.map(project => project.name), [
+    'FinTrack', 'HelpDesk Pro', 'TaskManager', 'StockControl', 'DevOps Monitor',
+  ])
+  assert.equal(projects[4].demo, undefined)
+  assert.ok(projects[4].repository)
+})
