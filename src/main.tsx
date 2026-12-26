@@ -1,59 +1,60 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Icon } from './Icon.js'
-import { projects, type Project } from './projects.js'
-import { Global, Wrap, Header, Brand, Badge, Button, Hero, Portrait, Section,
-  Feature, ProjectMedia, Cards, Card, ProjectBody, Tags, Actions, InfoCards, Panel, Footer } from './styles.js'
+import { projects, demoHref, type Project } from './projects.js'
+import { Actions, Badge, Brand, Button, Card, Cards, Feature, Footer, Global, Header, Hero,
+  Highlights, Media, Panel, Section, StackStrip, Tags, Wrap } from './styles.js'
 
 const github = 'https://github.com/Romulobass08'
+const linkedin = 'https://www.linkedin.com/in/r%C3%B4mulo-fernandes-494150291/'
 const navigation = [
-  ['inicio', 'Início'], ['projetos', 'Projetos'], ['sobre', 'Sobre'],
-  ['tecnologias', 'Tecnologias'], ['experiencia', 'Experiência'], ['contato', 'Contato'],
+  ['inicio', 'Início'], ['projetos', 'Projetos'], ['sobre', 'Sobre mim'],
+  ['experiencia', 'Experiência'], ['formacao', 'Formação'], ['contato', 'Contato'],
 ]
-const technologies = [
-  {
-    icon: 'screen',
-    name: 'Frontend',
-    work: [
-      'HTML5', 'CSS3', 'JavaScript (ES6+)', 'React', 'Styled Components', 'Flexbox',
-      'Axios', 'Highcharts', 'React Router', 'Context API', 'Desenvolvimento responsivo',
-    ],
-    personal: ['TypeScript', 'Vite', 'Styled Components', 'Chart.js'],
-  },
-  {
-    icon: 'server',
-    name: 'Backend',
-    work: ['Node.js', 'Express', 'APIs REST'],
-    personal: ['Socket.IO', 'Zod', 'Winston', 'Swagger/OpenAPI'],
-  },
-  {
-    icon: 'database',
-    name: 'Banco de dados',
-    work: ['MySQL', 'SQL', 'MariaDB'],
-    personal: ['TiDB Cloud', 'Redis'],
-  },
-  {
-    icon: 'cloud',
-    name: 'Infraestrutura e DevOps',
-    work: ['Git', 'GitHub', 'Linux', 'PM2'],
-    personal: ['Docker', 'Docker Compose', 'GitHub Actions', 'CI/CD', 'Vercel', 'Render'],
-  },
-  {
-    icon: 'shield',
-    name: 'Segurança',
-    work: ['JWT', 'Autenticação', 'Controle de acesso'],
-    personal: ['JWT', 'bcrypt', 'TLS', 'Controle de acesso', 'Proteção contra SSRF'],
-  },
-  {
-    icon: 'test',
-    name: 'Testes e qualidade',
-    personal: ['Node.js Test Runner', 'Supertest', 'Testes de integração'],
-  },
+const stack = [
+  ['react', 'React', '#61dafb'], ['typescript', 'TypeScript', '#79b7fa'],
+  ['nodedotjs', 'Node.js', '#83cd72'], ['express', 'Express', '#edf1f8'],
+  ['mysql', 'MySQL', '#77b6dc'], ['docker', 'Docker', '#59b4fa'],
+  ['redis', 'Redis', '#ff6b6b'], ['git', 'Git', '#ff805e'],
+  ['githubactions', 'GitHub Actions', '#79b7fa'], ['vercel', 'Vercel', '#edf1f8'],
 ]
 
+function BrandIcon({ name, color = 'currentColor' }: { name: string; color?: string }) {
+  return <span className="brand-icon" aria-hidden="true" style={{
+    backgroundColor: color, maskImage: 'url(/tecnologias/' + name + '.svg)',
+  }} />
+}
+
+function SocialLinks() {
+  return <>
+    <Button href={github}><BrandIcon name="github" /> GitHub</Button>
+    <Button className="secondary" href={linkedin}><BrandIcon name="linkedin" color="#85bfff" /> LinkedIn</Button>
+  </>
+}
 
 function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('inicio')
+  useEffect(() => {
+    let frame = 0
+    function update() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const current = [...navigation].reverse().find(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 130)
+        const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+        setActive(atBottom ? 'contato' : current?.[0] ?? 'inicio')
+      })
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   return <Header onKeyDown={event => {
     if (event.key === 'Escape' && open) {
       setOpen(false)
@@ -62,51 +63,80 @@ function SiteHeader() {
   }}>
     <Wrap>
       <Brand href="#inicio">
-        <img src="/rf.svg" width={36} height={36} alt="" />
+        <img src="/romulo-fernandes.jpg" width={42} height={42} alt="" />
         <span><strong>Rômulo Fernandes</strong><small>Desenvolvedor Full Stack</small></span>
       </Brand>
       <button type="button" id="menu-toggle" aria-controls="site-navigation" aria-expanded={open}
-        onClick={() => setOpen(!open)}>
-        <Icon name={open ? 'close' : 'menu'} /> Menu
-      </button>
+        onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /> Menu</button>
       <nav id="site-navigation" aria-label="Navegação principal" data-open={open}>
-        {navigation.map(([id, label]) => <a key={id} href={'#' + id} onClick={() => {
-          if (open) document.getElementById(id)?.focus()
-          setOpen(false)
-        }}>{label}</a>)}
-        <a className="mobile-github" href={github}><Icon name="github" size={16} /> GitHub</a>
+        {navigation.map(([id, label]) => <a key={id} href={'#' + id}
+          aria-current={active === id ? 'location' : undefined} onClick={() => {
+            setActive(id)
+            if (open) document.getElementById(id)?.focus({ preventScroll: true })
+            setOpen(false)
+          }}>{label}</a>)}
+        <div className="mobile-social"><SocialLinks /></div>
       </nav>
-      <a className="header-github" href={github}><Icon name="github" size={16} /> GitHub</a>
+      <div className="header-social"><SocialLinks /></div>
     </Wrap>
   </Header>
 }
 
-function ProjectDescription({ project, featured = false }: { project: Project; featured?: boolean }) {
-  return <ProjectBody>
-    <div className="project-title">
-      <Badge style={{ color: project.color }}><Icon name={project.icon} /></Badge>
-      <h3>{project.name}</h3>
+function ProjectTitle({ project, heading = 'h3' }: { project: Project; heading?: 'h2' | 'h3' }) {
+  const Heading = heading
+  return <div className="project-title">
+    <Badge style={{ color: project.color }}><Icon name={project.icon} /></Badge>
+    <Heading>{project.name}</Heading>
+  </div>
+}
+
+function ProjectImage({ project, priority = false }: { project: Project; priority?: boolean }) {
+  return <Media>
+    <img src={project.screenshot} width={project.width} height={project.height} alt={project.imageDescription}
+      loading={priority ? 'eager' : 'lazy'} decoding="async" />
+  </Media>
+}
+
+function FeaturedProject({ project }: { project: Project }) {
+  const demo = demoHref(project, import.meta.env.DEV)
+  return <Feature aria-label="Projeto em destaque">
+    <div className="feature-intro">
+      <p className="feature-label"><Icon name="star" size={16} /> Projeto em destaque</p>
+      <ProjectTitle project={project} heading="h2" />
+      <p>{project.summary}</p>
+      <Tags aria-label="Tecnologias do FinTrack">{project.stack.map(item => <li key={item}>{item}</li>)}</Tags>
     </div>
+    <ProjectImage project={project} priority />
+    <div className="feature-details">
+      <ul>{project.details.map(detail => <li key={detail}><Icon name="check" size={16} /> {detail}</li>)}</ul>
+      {demo && <Button href={demo}><Icon name="external" size={16} /> Ver demonstração</Button>}
+    </div>
+  </Feature>
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const demo = demoHref(project, import.meta.env.DEV)
+  return <Card style={{ '--project-color': project.color } as React.CSSProperties}>
+    <ProjectTitle project={project} />
     <p>{project.summary}</p>
-    {featured && <p className="approach">{project.approach}</p>}
-    <ul className="details">
-      {project.details.map(detail => <li key={detail}><Icon name="check" size={15} />{detail}</li>)}
-    </ul>
-    <Tags aria-label={'Tecnologias de ' + project.name}>{project.stack.map(item => <li key={item}>{item}</li>)}</Tags>
-    {!project.demo && <p className="caption">Validado localmente · sem demonstração pública homologada</p>}
-    <Actions>
-      {project.demo && <Button href={project.demo + '/login'} aria-label={'Acessar demonstração de ' + project.name}>
-        {'Demo pública'} <Icon name="external" size={16} />
-      </Button>}
-      <Button className="secondary" href={project.repository} aria-label={'Ver código de ' + project.name}>
-        <Icon name="github" size={16} /> {featured ? 'Ver código' : 'GitHub'}
-      </Button>
-    </Actions>
-  </ProjectBody>
+    <ProjectImage project={project} />
+    <div className="card-links">
+      {demo ? <a href={demo} aria-label={`Ver demonstração de ${project.name}`}>
+        <Icon name="external" size={16} /> {project.status === 'Validado localmente' ? 'Demo local' : 'Ver demo'}
+      </a> : <small>Validado localmente</small>}
+      <a href={project.repository} aria-label={`Ver código de ${project.name} no GitHub`}><BrandIcon name="github" /></a>
+    </div>
+  </Card>
 }
 
 function App() {
-  const [featured, ...others] = projects
+  const featured = projects[0]
+  const highlights = [
+    ['calendar', '4+ anos de experiência', 'Desenvolvimento de software desde março de 2022'],
+    ['layers', projects.length + ' projetos autorais completos', 'Aplicações implementadas e validadas'],
+    ['code', 'Desenvolvimento Full Stack', 'Da interface ao banco de dados'],
+    ['shield', 'Engenharia de software', 'Segurança, performance e integridade dos dados'],
+  ]
   return <>
     <Global />
     <a className="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -115,76 +145,59 @@ function App() {
       <Wrap>
         <Hero id="inicio" tabIndex={-1}>
           <div className="intro">
+            <h1>Rômulo Fernandes</h1>
             <p className="role">Desenvolvedor Full Stack</p>
-            <h1>Rômulo <em>Fernandes</em></h1>
-            <p className="lead">Desenvolvo e mantenho aplicações web, da interface responsiva às APIs e ao banco de dados. Nos projetos autorais, exploro segurança, integridade dos dados e testes automatizados.</p>
-            <Tags aria-label="Tecnologias principais">
-              {['React', 'TypeScript', 'Node.js', 'Express', 'MySQL'].map(item => <li key={item}>{item}</li>)}
-            </Tags>
+            <p className="lead">Desenvolvo e mantenho aplicações web em produção, da interface responsiva às APIs e ao banco de dados. Trabalho com React, Node.js, Express e MySQL.</p>
             <Actions>
-              <Button href="#projetos">Ver projetos <Icon name="arrow" size={18} /></Button>
-              <Button className="secondary" href={github}><Icon name="github" size={17} /> GitHub</Button>
+              <Button href="#projetos"><Icon name="arrow" size={17} /> Conheça meus projetos</Button>
+              <Button className="secondary" href="#contato"><Icon name="mail" size={17} /> Entrar em contato</Button>
             </Actions>
           </div>
-          <Portrait><img src="/romulo-fernandes.jpg" alt="Foto de Rômulo Fernandes" width={150} height={150} /></Portrait>
+          <Highlights aria-label="Resumo profissional">
+            {highlights.map(([icon, title, description]) => <li key={title}>
+              <Badge><Icon name={icon} size={18} /></Badge>
+              <div><strong>{title}</strong><small>{description}</small></div>
+            </li>)}
+          </Highlights>
         </Hero>
 
-        <Section id="projetos" tabIndex={-1} aria-labelledby="titulo-projetos">
-          <h2 id="titulo-projetos">Projeto em destaque</h2>
-          <Feature>
-            <ProjectMedia>
-              <img src={featured.screenshot} width={featured.width} height={featured.height} decoding="async"
-                alt={featured.imageDescription} />
-              <figcaption>Dashboard do FinTrack com dados fictícios</figcaption>
-            </ProjectMedia>
-            <ProjectDescription project={featured} featured />
-          </Feature>
+        <StackStrip aria-labelledby="titulo-stack">
+          <div className="stack-heading"><Icon name="code" /><h2 id="titulo-stack">Stack e tecnologias</h2></div>
+          <ul>{stack.map(([slug, label, color]) => <li key={slug}><BrandIcon name={slug} color={color} />{label}</li>)}</ul>
+        </StackStrip>
 
-          <h2 className="next-heading">Outros projetos</h2>
-          <Cards>
-            {others.map(project => <Card key={project.name}>
-              <ProjectMedia>
-                <img src={project.screenshot} width={project.width} height={project.height} loading="lazy" decoding="async"
-                  alt={project.imageDescription} />
-              </ProjectMedia>
-              <ProjectDescription project={project} />
-            </Card>)}
-          </Cards>
+        <Section id="projetos" tabIndex={-1} aria-labelledby="titulo-projetos">
+          <FeaturedProject project={featured} />
+          <h2 id="titulo-projetos" className="section-heading"><Icon name="layers" /> Meus projetos</h2>
+          <Cards>{[...projects].reverse().map(project => <ProjectCard key={project.name} project={project} />)}</Cards>
         </Section>
 
         <Section id="sobre" tabIndex={-1} aria-labelledby="titulo-sobre">
           <h2 id="titulo-sobre">Sobre mim</h2>
-          <Panel>
-            <p>Atuo em tecnologia desde agosto de 2021 e em desenvolvimento de software desde março de 2022. Minha experiência inclui desenvolvimento e manutenção de sistemas em produção, com interfaces React, APIs REST em Node.js e Express e persistência em MySQL.</p>
-            <p>Sou graduado em Análise e Desenvolvimento de Sistemas, curso pós-graduação em Segurança da Informação e tenho formação complementar em programação assistida por IA avançada.</p>
-          </Panel>
-        </Section>
-
-        <Section id="tecnologias" tabIndex={-1} aria-labelledby="titulo-tecnologias">
-          <h2 id="titulo-tecnologias">Tecnologias</h2>
-          <InfoCards>
-            {technologies.map(({ icon, name, work, personal }) => <Panel key={name} as="article">
-              <div className="project-title"><Badge><Icon name={icon} /></Badge><h3>{name}</h3></div>
-              {work && <><p className="caption">Uso profissional</p><Tags>{work.map(item => <li key={item}>{item}</li>)}</Tags></>}
-              <p className="caption">Projetos autorais</p><Tags>{personal.map(item => <li key={item}>{item}</li>)}</Tags>
-            </Panel>)}
-          </InfoCards>
+          <Panel><p>Atuo em tecnologia desde agosto de 2021. Nos meus projetos autorais, uso testes automatizados para validar regras de negócio, concorrência e controle de acesso.</p></Panel>
         </Section>
 
         <Section id="experiencia" tabIndex={-1} aria-labelledby="titulo-experiencia">
           <h2 id="titulo-experiencia">Experiência profissional</h2>
-          <Panel>
-            <ol className="timeline">
-              <li><time dateTime="2022-03">Desde março de 2022</time><h3>Desenvolvimento de software</h3><p>Desenvolvimento Full Stack e atuação com aplicações em produção.</p></li>
-              <li><time dateTime="2021-08">Desde agosto de 2021</time><h3>Atuação em tecnologia</h3></li>
-            </ol>
-          </Panel>
+          <Panel><ol className="timeline">
+            <li><time dateTime="2022-03">Desde março de 2022</time><h3>Desenvolvimento de software</h3><p>Desenvolvimento e manutenção de aplicações web em produção.</p></li>
+            <li><time dateTime="2021-08">Desde agosto de 2021</time><h3>Atuação em tecnologia</h3></li>
+          </ol></Panel>
+        </Section>
+
+        <Section id="formacao" tabIndex={-1} aria-labelledby="titulo-formacao">
+          <h2 id="titulo-formacao">Formação</h2>
+          <Panel><ul className="education">
+            <li>Graduação em Análise e Desenvolvimento de Sistemas</li>
+            <li>Pós-graduação em Segurança da Informação, em andamento</li>
+            <li>Formação complementar em programação assistida por IA avançada</li>
+          </ul></Panel>
         </Section>
 
         <Section id="contato" tabIndex={-1} aria-labelledby="titulo-contato">
           <Panel className="contact">
-            <div><h2 id="titulo-contato">Contato</h2><p>Encontre meu perfil e meus projetos no GitHub.</p></div>
-            <Button href={github}><Icon name="github" size={18} /> Rômulo no GitHub <Icon name="external" size={16} /></Button>
+            <div><h2 id="titulo-contato">Contato</h2><p>Converse comigo no LinkedIn ou acompanhe meus projetos no GitHub.</p></div>
+            <Actions><SocialLinks /></Actions>
           </Panel>
         </Section>
       </Wrap>

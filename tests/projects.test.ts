@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
-import { projects } from '../src/projects.js'
+import { demoHref, projects } from '../src/projects.js'
 
 test('status público é sustentado por links e os arquivos de captura existem', () => {
   assert.equal(new Set(projects.map(project => project.name)).size, projects.length)
@@ -20,4 +20,10 @@ test('FinTrack abre a vitrine e o DevOps Monitor aparece apenas com código', ()
   ])
   assert.equal(projects[4].demo, undefined)
   assert.ok(projects[4].repository)
+})
+test('prévia local abre as vitrines atualizadas e o build público exclui endereços locais', () => {
+  assert.equal(demoHref(projects[0], true), 'http://localhost:5174/demo')
+  assert.equal(demoHref(projects[0], false), projects[0].demo + '/login')
+  assert.equal(demoHref(projects[4], true), 'http://localhost:5179/demo')
+  assert.equal(demoHref(projects[4], false), undefined)
 })

@@ -1,5 +1,9 @@
 const paths: Record<string, string> = {
   code: 'm8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18',
+  calendar: 'M4 6h16v15H4zM4 10h16M8 3v5m8-5v5',
+  layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
+  mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  star: 'm12 3 2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 9.5l6.3-.9z',
   chart: 'M3 3v18h18M8 16v-4m5 4V8m5 8V5',
   headset: 'M3 14v-2a9 9 0 0 1 18 0v2m-18 0v4h4v-6H3m18 2v4h-4v-6h4v6a3 3 0 0 1-3 3h-5',
   board: 'M3 4h18v16H3zm6 0v16m6-16v16M5 8h2m4 0h2m4 0h2m-14 4h2m4 0h2',

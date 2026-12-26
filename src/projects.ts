@@ -12,7 +12,7 @@ export type Project = {
   width: number
   height: number
   imageDescription: string
-  approach?: string
+  localDemo?: string
 }
 
 export const projects: Project[] = [
@@ -21,12 +21,13 @@ export const projects: Project[] = [
     icon: 'chart',
     color: '#48e3aa',
     summary: 'Organiza receitas, despesas e transferências de diferentes contas e mostra como o saldo evolui ao longo do mês.',
-    approach: 'A API restringe os lançamentos ao usuário autenticado. Os valores são armazenados com precisão decimal, e cada transferência registra origem e destino de forma atômica.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MySQL', 'TiDB', 'Chart.js'],
-    details: ['Saldos por conta e despesas por categoria', 'Histórico com busca e filtros', 'Simulação de movimentações no navegador'],
+    details: ['Dashboard financeiro interativo', 'Gestão de receitas e despesas', 'Transferências atômicas',
+      'Valores com precisão decimal', 'Dados isolados por usuário', 'Demonstração interativa'],
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/fintrack',
     demo: 'https://fintrack-romulobass08.vercel.app',
+    localDemo: 'http://localhost:5174/demo',
     screenshot: '/capturas/fintrack.png',
     width: 1894,
     height: 903,
@@ -42,6 +43,7 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/helpdesk-pro',
     demo: 'https://helpdesk-pro-romulobass08.vercel.app',
+    localDemo: 'http://localhost:5175/demo',
     screenshot: '/capturas/helpdesk.png',
     width: 1903,
     height: 914,
@@ -57,6 +59,7 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/taskmanager',
     demo: 'https://taskmanager-romulobass08.vercel.app',
+    localDemo: 'http://localhost:5176/login',
     screenshot: '/capturas/taskmanager.png',
     width: 1251,
     height: 907,
@@ -72,6 +75,7 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/stockcontrol',
     demo: 'https://stockcontrol-romulobass08.vercel.app',
+    localDemo: 'http://localhost:5177/login',
     screenshot: '/capturas/stockcontrol.png',
     width: 1916,
     height: 913,
@@ -86,9 +90,15 @@ export const projects: Project[] = [
     details: ['Histórico de incidentes e recuperação', 'Sondagens de destinos autorizados'],
     status: 'Validado localmente',
     repository: 'https://github.com/Romulobass08/devops-monitor',
+    localDemo: 'http://localhost:5179/demo',
     screenshot: '/capturas/devopsmonitor.png',
     width: 1915,
     height: 911,
     imageDescription: 'Painel do DevOps Monitor para acompanhar serviços e incidentes',
   },
 ]
+
+export function demoHref(project: Project, local: boolean) {
+  if (local && project.localDemo) return project.localDemo
+  return project.demo ? project.demo + '/login' : undefined
+}
