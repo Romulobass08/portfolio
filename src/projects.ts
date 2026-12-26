@@ -12,7 +12,6 @@ export type Project = {
   width: number
   height: number
   imageDescription: string
-  localDemo?: string
 }
 
 export const projects: Project[] = [
@@ -27,7 +26,6 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/fintrack',
     demo: 'https://fintrack-romulobass08.vercel.app',
-    localDemo: 'http://localhost:5174/demo',
     screenshot: '/capturas/fintrack.png',
     width: 1894,
     height: 903,
@@ -43,7 +41,6 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/helpdesk-pro',
     demo: 'https://helpdesk-pro-romulobass08.vercel.app',
-    localDemo: 'http://localhost:5175/demo',
     screenshot: '/capturas/helpdesk.png',
     width: 1903,
     height: 914,
@@ -59,7 +56,6 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/taskmanager',
     demo: 'https://taskmanager-romulobass08.vercel.app',
-    localDemo: 'http://localhost:5176/login',
     screenshot: '/capturas/taskmanager.png',
     width: 1251,
     height: 907,
@@ -75,7 +71,6 @@ export const projects: Project[] = [
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/stockcontrol',
     demo: 'https://stockcontrol-romulobass08.vercel.app',
-    localDemo: 'http://localhost:5177/login',
     screenshot: '/capturas/stockcontrol.png',
     width: 1916,
     height: 913,
@@ -90,7 +85,6 @@ export const projects: Project[] = [
     details: ['Histórico de incidentes e recuperação', 'Sondagens de destinos autorizados'],
     status: 'Validado localmente',
     repository: 'https://github.com/Romulobass08/devops-monitor',
-    localDemo: 'http://localhost:5179/demo',
     screenshot: '/capturas/devopsmonitor.png',
     width: 1915,
     height: 911,
@@ -98,7 +92,6 @@ export const projects: Project[] = [
   },
 ]
 
-export function demoHref(project: Project, local: boolean) {
-  if (local && project.localDemo) return project.localDemo
-  return project.demo ? project.demo + '/login' : undefined
+export function demoHref(project: Project, localDemo?: string) {
+  return localDemo ?? (project.demo ? project.demo + '/login' : undefined)
 }

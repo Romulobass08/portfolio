@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { localDemos } from './local-demos.js'
 import { Icon } from './Icon.js'
 import { projects, demoHref, type Project } from './projects.js'
 import { Actions, Badge, Brand, Button, Card, Cards, Feature, Footer, Global, Header, Hero,
@@ -98,7 +99,7 @@ function ProjectImage({ project, priority = false }: { project: Project; priorit
 }
 
 function FeaturedProject({ project }: { project: Project }) {
-  const demo = demoHref(project, import.meta.env.DEV)
+  const demo = demoHref(project, import.meta.env.DEV ? localDemos[project.name] : undefined)
   return <Feature aria-label="Projeto em destaque">
     <div className="feature-intro">
       <p className="feature-label"><Icon name="star" size={16} /> Projeto em destaque</p>
@@ -115,7 +116,7 @@ function FeaturedProject({ project }: { project: Project }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const demo = demoHref(project, import.meta.env.DEV)
+  const demo = demoHref(project, import.meta.env.DEV ? localDemos[project.name] : undefined)
   return <Card style={{ '--project-color': project.color } as React.CSSProperties}>
     <ProjectTitle project={project} />
     <p>{project.summary}</p>

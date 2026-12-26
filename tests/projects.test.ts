@@ -1,3 +1,4 @@
+import { localDemos } from '../src/local-demos.js'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
@@ -22,8 +23,8 @@ test('FinTrack abre a vitrine e o DevOps Monitor aparece apenas com código', ()
   assert.ok(projects[4].repository)
 })
 test('prévia local abre as vitrines atualizadas e o build público exclui endereços locais', () => {
-  assert.equal(demoHref(projects[0], true), 'http://localhost:5174/demo')
-  assert.equal(demoHref(projects[0], false), projects[0].demo + '/login')
-  assert.equal(demoHref(projects[4], true), 'http://localhost:5179/demo')
-  assert.equal(demoHref(projects[4], false), undefined)
+  assert.equal(demoHref(projects[0], localDemos.FinTrack), 'http://localhost:5174/demo')
+  assert.equal(demoHref(projects[0]), projects[0].demo + '/login')
+  assert.equal(demoHref(projects[4], localDemos['DevOps Monitor']), 'http://localhost:5179/demo')
+  assert.equal(demoHref(projects[4]), undefined)
 })
