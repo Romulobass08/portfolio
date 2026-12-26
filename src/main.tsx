@@ -17,13 +17,46 @@ const highlights = [
   ['shield', 'Engenharia de software', 'Segurança, integridade e testes'],
 ]
 const technologies = [
-  { icon: 'screen', name: 'Frontend', work: ['React'], personal: ['TypeScript', 'Vite', 'Styled Components', 'Chart.js'] },
-  { icon: 'server', name: 'Backend', work: ['Node.js', 'Express'], personal: ['Socket.IO', 'Zod'] },
-  { icon: 'database', name: 'Banco de dados', work: ['MySQL'], personal: ['TiDB Cloud', 'Redis'] },
-  { icon: 'cloud', name: 'Infraestrutura e DevOps', personal: ['Docker', 'GitHub Actions', 'Vercel', 'Render'] },
-  { icon: 'shield', name: 'Segurança', personal: ['JWT', 'bcrypt', 'TLS', 'Controle de acesso'] },
-  { icon: 'test', name: 'Testes e qualidade', personal: ['Node.js Test Runner', 'Supertest', 'Testes de integração'] },
+  {
+    icon: 'screen',
+    name: 'Frontend',
+    work: [
+      'HTML5', 'CSS3', 'JavaScript (ES6+)', 'React', 'Styled Components', 'Flexbox',
+      'Axios', 'Highcharts', 'React Router', 'Context API', 'Desenvolvimento responsivo',
+    ],
+    personal: ['TypeScript', 'Vite', 'Styled Components', 'Chart.js'],
+  },
+  {
+    icon: 'server',
+    name: 'Backend',
+    work: ['Node.js', 'Express', 'APIs REST'],
+    personal: ['Socket.IO', 'Zod', 'Winston', 'Swagger/OpenAPI'],
+  },
+  {
+    icon: 'database',
+    name: 'Banco de dados',
+    work: ['MySQL', 'SQL', 'MariaDB'],
+    personal: ['TiDB Cloud', 'Redis'],
+  },
+  {
+    icon: 'cloud',
+    name: 'Infraestrutura e DevOps',
+    work: ['Git', 'GitHub', 'Linux', 'PM2'],
+    personal: ['Docker', 'Docker Compose', 'GitHub Actions', 'CI/CD', 'Vercel', 'Render'],
+  },
+  {
+    icon: 'shield',
+    name: 'Segurança',
+    work: ['JWT', 'Autenticação', 'Controle de acesso'],
+    personal: ['JWT', 'bcrypt', 'TLS', 'Controle de acesso', 'Proteção contra SSRF'],
+  },
+  {
+    icon: 'test',
+    name: 'Testes e qualidade',
+    personal: ['Node.js Test Runner', 'Supertest', 'Testes de integração'],
+  },
 ]
+
 
 function SiteHeader() {
   const [open, setOpen] = useState(false)
