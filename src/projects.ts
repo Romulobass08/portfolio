@@ -1,50 +1,72 @@
 export type Project = {
   name: string
+  icon: string
+  color: string
   summary: string
   stack: string[]
   details: string[]
   status: 'Publicado' | 'Validado localmente'
-  repository?: string
+  repository: string
   demo?: string
   screenshot?: string
+  mobileScreenshot?: string
 }
 
 export const projects: Project[] = [
   {
+    name: 'FinTrack',
+    icon: 'chart',
+    color: '#48e3aa',
+    summary: 'Aplicação web para organizar finanças pessoais e acompanhar o saldo em um dashboard interativo.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MySQL', 'TiDB', 'Chart.js'],
+    details: ['Gestão de receitas e despesas', 'Dashboard financeiro', 'Transferências atômicas', 'Precisão monetária', 'Autenticação JWT', 'Isolamento por usuário', 'Testes automatizados'],
+    status: 'Publicado',
+    repository: 'https://github.com/Romulobass08/fintrack',
+    demo: 'https://fintrack-romulobass08.vercel.app',
+  },
+  {
+    name: 'HelpDesk Pro',
+    icon: 'headset',
+    color: '#7ab5ff',
+    summary: 'Central de atendimento com chamados e chat em tempo real.',
+    stack: ['React', 'Express', 'Socket.IO', 'TiDB'],
+    details: ['Permissões por papel e titularidade', 'Mensagens persistidas e recibos de leitura'],
+    status: 'Publicado',
+    repository: 'https://github.com/Romulobass08/helpdesk-pro',
+    demo: 'https://helpdesk-pro-romulobass08.vercel.app',
+  },
+  {
     name: 'TaskManager',
-    summary: 'Organiza o trabalho de equipes com workspaces isolados e um quadro Kanban colaborativo.',
+    icon: 'board',
+    color: '#c29aff',
+    summary: 'Quadro Kanban colaborativo para organizar tarefas em equipe.',
     stack: ['React', 'TypeScript', 'MySQL', 'Socket.IO'],
-    details: ['Controle de acesso por workspace', 'Ordenação de cartões e conflitos de edição', 'Reconexão com atualização pelo servidor'],
+    details: ['Controle de acesso por workspace', 'Ordenação e sincronização dos cartões'],
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/taskmanager',
     demo: 'https://taskmanager-romulobass08.vercel.app',
     screenshot: '/capturas/taskmanager.png',
   },
   {
-    name: 'HelpDesk Pro',
-    summary: 'Centraliza chamados de atendimento e a conversa de cada cliente com a equipe.',
-    stack: ['React', 'Express', 'Socket.IO', 'TiDB'],
-    details: ['Acesso por papel e titularidade do chamado', 'Mensagens persistidas, reenvio e recibos de leitura'],
-    status: 'Publicado',
-    repository: 'https://github.com/Romulobass08/helpdesk-pro',
-    demo: 'https://helpdesk-pro-romulobass08.vercel.app',
-  },
-  {
-    name: 'FinTrack',
-    summary: 'Acompanha receitas, despesas e transferências em um painel de finanças pessoais.',
-    stack: ['React', 'Node.js', 'MySQL', 'TiDB'],
-    details: ['Demonstração com dados fictícios em modo somente leitura', 'Paginação e filtros no servidor'],
-    status: 'Publicado',
-    repository: 'https://github.com/Romulobass08/fintrack',
-    demo: 'https://fintrack-romulobass08.vercel.app',
-  },
-  {
     name: 'StockControl',
-    summary: 'Acompanha o estoque e registra entradas, saídas e ajustes com trilha de auditoria.',
+    icon: 'box',
+    color: '#55dcd9',
+    summary: 'Controle de estoque com entradas, saídas e trilha de auditoria.',
     stack: ['React', 'Express', 'MySQL', 'TypeScript'],
-    details: ['Bloqueio de produto em retiradas concorrentes', 'Movimentos idempotentes e relatórios CSV'],
+    details: ['Retiradas concorrentes com bloqueio', 'Movimentos idempotentes e exportação CSV'],
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/stockcontrol',
     demo: 'https://stockcontrol-romulobass08.vercel.app',
+    screenshot: '/capturas/stockcontrol.png',
+  },
+  {
+    name: 'DevOps Monitor',
+    icon: 'pulse',
+    color: '#86e89a',
+    summary: 'Monitoramento de disponibilidade, latência e incidentes de serviços.',
+    stack: ['Node.js', 'Redis', 'Docker', 'Socket.IO'],
+    details: ['Histórico de incidentes e recuperação', 'Sondagens de destinos autorizados'],
+    status: 'Validado localmente',
+    repository: 'https://github.com/Romulobass08/devops-monitor',
   },
 ]
