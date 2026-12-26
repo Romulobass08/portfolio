@@ -19,9 +19,9 @@ O HTML contém os metadados Open Graph e aponta para a imagem JPG de 1200 × 630
 
 ## Conteúdo pendente
 
-A apresentação local usa a foto fornecida pelo proprietário e as cinco capturas de referência em `public/capturas`. O FinTrack aparece em destaque. O DevOps Monitor está validado localmente e tem link para o repositório. O perfil do LinkedIn é o endereço fornecido pelo proprietário. O link de currículo depende de um PDF atualizado e aprovado.
+A apresentação usa a foto fornecida pelo proprietário e cinco capturas reais das vitrines públicas em `public/capturas`. O FinTrack aparece em destaque. O DevOps Monitor tem vitrine pública e link para o repositório. O perfil do LinkedIn é o endereço fornecido pelo proprietário. O link de currículo depende de um PDF atualizado e aprovado.
 ### Vitrines e ícones
 
-O servidor Vite aponta os botões para as vitrines locais dos cinco projetos. O build estático mantém os endereços públicos documentados. O DevOps Monitor aparece como validado localmente na versão estática.
+O servidor Vite aponta os botões para as vitrines locais dos cinco projetos. O build estático aponta diretamente para as cinco demonstrações públicas no caminho /demo.
 
 Os SVGs em `public/tecnologias` vêm do [Simple Icons 11.15.0](https://www.npmjs.com/package/simple-icons/v/11.15.0), distribuído sob [CC0 1.0](public/tecnologias/LICENSE.md). As marcas identificam as ferramentas e plataformas utilizadas.
