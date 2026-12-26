@@ -83,8 +83,9 @@ export const projects: Project[] = [
     summary: 'Acompanha disponibilidade, latência e incidentes para facilitar o diagnóstico de falhas em serviços.',
     stack: ['Node.js', 'Redis', 'Docker', 'Socket.IO'],
     details: ['Histórico de incidentes e recuperação', 'Sondagens de destinos autorizados'],
-    status: 'Validado localmente',
+    status: 'Publicado',
     repository: 'https://github.com/Romulobass08/devops-monitor',
+    demo: 'https://devops-monitor-romulobass08.vercel.app',
     screenshot: '/capturas/devopsmonitor.png',
     width: 1915,
     height: 911,
@@ -93,5 +94,5 @@ export const projects: Project[] = [
 ]
 
 export function demoHref(project: Project, localDemo?: string) {
-  return localDemo ?? (project.demo ? project.demo + '/login' : undefined)
+  return localDemo ?? (project.demo ? project.demo + '/demo' : undefined)
 }

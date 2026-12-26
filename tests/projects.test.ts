@@ -15,16 +15,16 @@ test('status público é sustentado por links e os arquivos de captura existem',
   }
 })
 
-test('FinTrack abre a vitrine e o DevOps Monitor aparece apenas com código', () => {
+test('todos os projetos têm repositório e destino de demonstração', () => {
   assert.deepEqual(projects.map(project => project.name), [
     'FinTrack', 'HelpDesk Pro', 'TaskManager', 'StockControl', 'DevOps Monitor',
   ])
-  assert.equal(projects[4].demo, undefined)
+  assert.ok(projects[4].demo)
   assert.ok(projects[4].repository)
 })
 test('prévia local abre as vitrines atualizadas e o build público exclui endereços locais', () => {
   assert.equal(demoHref(projects[0], localDemos.FinTrack), 'http://localhost:5174/demo')
-  assert.equal(demoHref(projects[0]), projects[0].demo + '/login')
+  assert.equal(demoHref(projects[0]), projects[0].demo + '/demo')
   assert.equal(demoHref(projects[4], localDemos['DevOps Monitor']), 'http://localhost:5179/demo')
-  assert.equal(demoHref(projects[4]), undefined)
+  assert.equal(demoHref(projects[4]), projects[4].demo + '/demo')
 })
