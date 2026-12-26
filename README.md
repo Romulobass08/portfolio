@@ -19,4 +19,4 @@ O HTML contém os metadados Open Graph e aponta para a imagem JPG de 1200 × 630
 
 ## Conteúdo pendente
 
-A captura mobile do FinTrack e a captura do DevOps Monitor aguardam acesso a um navegador. O DevOps Monitor está validado localmente e tem link para o repositório. A inclusão de LinkedIn e currículo depende de um perfil confirmado e de um PDF atualizado.
+A apresentação local usa a foto fornecida pelo proprietário e as cinco capturas de referência em `public/capturas`. O FinTrack aparece em destaque. O DevOps Monitor está validado localmente e tem link para o repositório. A inclusão de LinkedIn e currículo depende de um perfil confirmado e de um PDF atualizado.

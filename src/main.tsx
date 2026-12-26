@@ -2,19 +2,13 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Icon } from './Icon.js'
 import { projects, type Project } from './projects.js'
-import { Global, Wrap, Header, Brand, Badge, Button, Hero, HeroArt, Highlights, Section,
-  Feature, Devices, Cards, Card, ProjectBody, Tags, Actions, InfoCards, Panel, Footer } from './styles.js'
+import { Global, Wrap, Header, Brand, Badge, Button, Hero, Portrait, Section,
+  Feature, ProjectMedia, Cards, Card, ProjectBody, Tags, Actions, InfoCards, Panel, Footer } from './styles.js'
 
 const github = 'https://github.com/Romulobass08'
 const navigation = [
   ['inicio', 'Início'], ['projetos', 'Projetos'], ['sobre', 'Sobre'],
   ['tecnologias', 'Tecnologias'], ['experiencia', 'Experiência'], ['contato', 'Contato'],
-]
-const highlights = [
-  ['board', 'Projetos autorais', 'Aplicações com demonstrações públicas'],
-  ['code', 'Desenvolvimento Full Stack', 'Da interface ao banco de dados'],
-  ['cloud', 'Publicação em nuvem', 'Vercel, Render e TiDB Cloud'],
-  ['shield', 'Engenharia de software', 'Segurança, integridade e testes'],
 ]
 const technologies = [
   {
@@ -68,7 +62,7 @@ function SiteHeader() {
   }}>
     <Wrap>
       <Brand href="#inicio">
-        <span className="brand-symbol"><Icon name="code" size={13} /><b>RF</b></span>
+        <img src="/rf.svg" width={36} height={36} alt="" />
         <span><strong>Rômulo Fernandes</strong><small>Desenvolvedor Full Stack</small></span>
       </Brand>
       <button type="button" id="menu-toggle" aria-controls="site-navigation" aria-expanded={open}
@@ -91,11 +85,10 @@ function ProjectDescription({ project, featured = false }: { project: Project; f
   return <ProjectBody>
     <div className="project-title">
       <Badge style={{ color: project.color }}><Icon name={project.icon} /></Badge>
-      <div><h3>{project.name}</h3>
-        {featured && <span className="caption">Gestão financeira pessoal</span>}
-      </div>
+      <h3>{project.name}</h3>
     </div>
     <p>{project.summary}</p>
+    {featured && <p className="approach">{project.approach}</p>}
     <ul className="details">
       {project.details.map(detail => <li key={detail}><Icon name="check" size={15} />{detail}</li>)}
     </ul>
@@ -103,7 +96,7 @@ function ProjectDescription({ project, featured = false }: { project: Project; f
     {!project.demo && <p className="caption">Validado localmente · sem demonstração pública homologada</p>}
     <Actions>
       {project.demo && <Button href={project.demo + '/login'} aria-label={'Acessar demonstração de ' + project.name}>
-        {featured ? 'Acessar demonstração' : 'Demo'} <Icon name="external" size={16} />
+        {'Demo pública'} <Icon name="external" size={16} />
       </Button>}
       <Button className="secondary" href={project.repository} aria-label={'Ver código de ' + project.name}>
         <Icon name="github" size={16} /> {featured ? 'Ver código' : 'GitHub'}
@@ -122,40 +115,38 @@ function App() {
       <Wrap>
         <Hero id="inicio" tabIndex={-1}>
           <div className="intro">
-            <p className="greeting"><span /> Olá, eu sou</p>
-            <h1>Rômulo <em>Fernandes</em></h1>
             <p className="role">Desenvolvedor Full Stack</p>
-            <p>Desenvolvo aplicações web com React, Node.js e MySQL. Nos meus projetos autorais, trabalho da interface à publicação, com foco em segurança, integridade dos dados e testes.</p>
-            <Actions><Button href="#projetos">Ver meus projetos <Icon name="arrow" size={18} /></Button></Actions>
+            <h1>Rômulo <em>Fernandes</em></h1>
+            <p className="lead">Desenvolvo e mantenho aplicações web, da interface responsiva às APIs e ao banco de dados. Nos projetos autorais, exploro segurança, integridade dos dados e testes automatizados.</p>
+            <Tags aria-label="Tecnologias principais">
+              {['React', 'TypeScript', 'Node.js', 'Express', 'MySQL'].map(item => <li key={item}>{item}</li>)}
+            </Tags>
+            <Actions>
+              <Button href="#projetos">Ver projetos <Icon name="arrow" size={18} /></Button>
+              <Button className="secondary" href={github}><Icon name="github" size={17} /> GitHub</Button>
+            </Actions>
           </div>
-          <HeroArt>
-            <img src="/workstation.jpg" alt="" width={1120} height={630} fetchPriority="high" />
-            <Highlights>
-              {highlights.map(([icon, title, description]) => <li key={title}>
-                <Badge><Icon name={icon} size={17} /></Badge><div><strong>{title}</strong><small>{description}</small></div>
-              </li>)}
-            </Highlights>
-          </HeroArt>
+          <Portrait><img src="/romulo-fernandes.jpg" alt="Foto de Rômulo Fernandes" width={150} height={150} /></Portrait>
         </Hero>
 
         <Section id="projetos" tabIndex={-1} aria-labelledby="titulo-projetos">
           <h2 id="titulo-projetos">Projeto em destaque</h2>
           <Feature>
-            <Devices>
-              {featured.screenshot ? <>
-                <div className="laptop"><img src={featured.screenshot} width={1857} height={911} loading="lazy" decoding="async" alt="Dashboard de receitas e despesas do FinTrack no desktop" /></div>
-                {featured.mobileScreenshot && <div className="phone"><img src={featured.mobileScreenshot} loading="lazy" decoding="async" alt="Dashboard web do FinTrack na versão mobile" /></div>}
-              </> : <div className="feature-icon"><Icon name="chart" size={104} /><strong>FinTrack</strong></div>}
-            </Devices>
+            <ProjectMedia>
+              <img src={featured.screenshot} width={featured.width} height={featured.height} decoding="async"
+                alt={featured.imageDescription} />
+              <figcaption>Dashboard do FinTrack com dados fictícios</figcaption>
+            </ProjectMedia>
             <ProjectDescription project={featured} featured />
           </Feature>
 
           <h2 className="next-heading">Outros projetos</h2>
           <Cards>
             {others.map(project => <Card key={project.name}>
-              {project.screenshot
-                ? <img className="preview" src={project.screenshot} loading="lazy" decoding="async" alt={'Captura da interface do ' + project.name} />
-                : <div className="preview emblem" style={{ color: project.color }}><Icon name={project.icon} size={42} /></div>}
+              <ProjectMedia>
+                <img src={project.screenshot} width={project.width} height={project.height} loading="lazy" decoding="async"
+                  alt={project.imageDescription} />
+              </ProjectMedia>
               <ProjectDescription project={project} />
             </Card>)}
           </Cards>
@@ -164,7 +155,7 @@ function App() {
         <Section id="sobre" tabIndex={-1} aria-labelledby="titulo-sobre">
           <h2 id="titulo-sobre">Sobre mim</h2>
           <Panel>
-            <p>Atuo em tecnologia desde agosto de 2021 e em desenvolvimento de software desde março de 2022. Minha experiência Full Stack inclui sistemas reais em produção, com React, Node.js, Express e MySQL.</p>
+            <p>Atuo em tecnologia desde agosto de 2021 e em desenvolvimento de software desde março de 2022. Minha experiência inclui desenvolvimento e manutenção de sistemas em produção, com interfaces React, APIs REST em Node.js e Express e persistência em MySQL.</p>
             <p>Sou graduado em Análise e Desenvolvimento de Sistemas, curso pós-graduação em Segurança da Informação e tenho formação complementar em programação assistida por IA avançada.</p>
           </Panel>
         </Section>

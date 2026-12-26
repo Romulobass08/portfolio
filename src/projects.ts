@@ -8,8 +8,11 @@ export type Project = {
   status: 'Publicado' | 'Validado localmente'
   repository: string
   demo?: string
-  screenshot?: string
-  mobileScreenshot?: string
+  screenshot: string
+  width: number
+  height: number
+  imageDescription: string
+  approach?: string
 }
 
 export const projects: Project[] = [
@@ -17,58 +20,75 @@ export const projects: Project[] = [
     name: 'FinTrack',
     icon: 'chart',
     color: '#48e3aa',
-    summary: 'Aplicação web para organizar finanças pessoais e acompanhar o saldo em um dashboard interativo.',
+    summary: 'Organiza receitas, despesas e transferências de diferentes contas e mostra como o saldo evolui ao longo do mês.',
+    approach: 'A API restringe os lançamentos ao usuário autenticado. Os valores são armazenados com precisão decimal, e cada transferência registra origem e destino de forma atômica.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MySQL', 'TiDB', 'Chart.js'],
-    details: ['Gestão de receitas e despesas', 'Dashboard financeiro', 'Transferências atômicas', 'Precisão monetária', 'Autenticação JWT', 'Isolamento por usuário', 'Testes automatizados'],
+    details: ['Saldos por conta e despesas por categoria', 'Histórico com busca e filtros', 'Simulação de movimentações no navegador'],
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/fintrack',
     demo: 'https://fintrack-romulobass08.vercel.app',
     screenshot: '/capturas/fintrack.png',
+    width: 1894,
+    height: 903,
+    imageDescription: 'Painel financeiro com saldo total, indicadores mensais, gráfico de evolução e despesas por categoria',
   },
   {
     name: 'HelpDesk Pro',
     icon: 'headset',
-    color: '#7ab5ff',
-    summary: 'Central de atendimento com chamados e chat em tempo real.',
+    color: '#ff8b3b',
+    summary: 'Reúne fila de chamados, responsáveis e conversas em tempo real em uma central de atendimento.',
     stack: ['React', 'Express', 'Socket.IO', 'TiDB'],
     details: ['Permissões por papel e titularidade', 'Mensagens persistidas e recibos de leitura'],
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/helpdesk-pro',
     demo: 'https://helpdesk-pro-romulobass08.vercel.app',
     screenshot: '/capturas/helpdesk.png',
+    width: 1903,
+    height: 914,
+    imageDescription: 'Central de atendimento do HelpDesk Pro com indicadores e fila de chamados',
   },
   {
     name: 'TaskManager',
     icon: 'board',
     color: '#c29aff',
-    summary: 'Quadro Kanban colaborativo para organizar tarefas em equipe.',
+    summary: 'Organiza tarefas por equipe e projeto em um Kanban colaborativo com atualizações em tempo real.',
     stack: ['React', 'TypeScript', 'MySQL', 'Socket.IO'],
     details: ['Controle de acesso por workspace', 'Ordenação e sincronização dos cartões'],
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/taskmanager',
     demo: 'https://taskmanager-romulobass08.vercel.app',
     screenshot: '/capturas/taskmanager.png',
+    width: 1251,
+    height: 907,
+    imageDescription: 'Interface do TaskManager com quadro Kanban e cartões de tarefas',
   },
   {
     name: 'StockControl',
     icon: 'box',
-    color: '#55dcd9',
-    summary: 'Controle de estoque com entradas, saídas e trilha de auditoria.',
+    color: '#ff648b',
+    summary: 'Controla entradas e saídas de estoque e permite rastrear a origem de cada alteração de saldo.',
     stack: ['React', 'Express', 'MySQL', 'TypeScript'],
     details: ['Retiradas concorrentes com bloqueio', 'Movimentos idempotentes e exportação CSV'],
     status: 'Publicado',
     repository: 'https://github.com/Romulobass08/stockcontrol',
     demo: 'https://stockcontrol-romulobass08.vercel.app',
     screenshot: '/capturas/stockcontrol.png',
+    width: 1916,
+    height: 913,
+    imageDescription: 'Interface do StockControl para gestão de estoque',
   },
   {
     name: 'DevOps Monitor',
     icon: 'pulse',
-    color: '#86e89a',
-    summary: 'Monitoramento de disponibilidade, latência e incidentes de serviços.',
+    color: '#d9b585',
+    summary: 'Acompanha disponibilidade, latência e incidentes para facilitar o diagnóstico de falhas em serviços.',
     stack: ['Node.js', 'Redis', 'Docker', 'Socket.IO'],
     details: ['Histórico de incidentes e recuperação', 'Sondagens de destinos autorizados'],
     status: 'Validado localmente',
     repository: 'https://github.com/Romulobass08/devops-monitor',
+    screenshot: '/capturas/devopsmonitor.png',
+    width: 1915,
+    height: 911,
+    imageDescription: 'Painel do DevOps Monitor para acompanhar serviços e incidentes',
   },
 ]
